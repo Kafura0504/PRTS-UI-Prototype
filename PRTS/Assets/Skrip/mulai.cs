@@ -19,12 +19,14 @@ public class Mulai : MonoBehaviour
     private GameObject initial;
     public AudioSource player;
     public AudioClip[] dataaudio;
+    private GameObject background;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         textanim = text.GetComponent<Animator>();
         loadinganim = loading.GetComponent<Animator>();
         initial = initialize.GameObject();
+        background = bg.GameObject();
     }
 
     // Update is called once per frame
@@ -57,6 +59,7 @@ public class Mulai : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         player.resource = dataaudio[0];
         player.Play();
+        background.SetActive(false);
     }
 
     IEnumerator animatetext()
