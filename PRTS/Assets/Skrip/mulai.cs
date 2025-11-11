@@ -50,9 +50,9 @@ public class Mulai : MonoBehaviour
         StartCoroutine(animatetext());
         yield return new WaitForSeconds(1.5f);
         init = true;
-        Destroy(initialize);
         loadinganim.SetTrigger("Load");
         yield return new WaitForSeconds(0.7f);
+        Destroy(initialize);
         Destroy(loading);
         StartCoroutine(bgfall());
         PRTS.SetActive(true);
